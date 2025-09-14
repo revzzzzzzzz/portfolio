@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Revathy Biju | Portfolio</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Poppins', sans-serif; background: #0f172a; color: #f1f5f9; overflow-x: hidden; }
+    header { position: fixed; top: 0; width: 100%; background: rgba(15,23,42,0.9); padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; z-index: 1000; }
+    header h1 { font-size: 1.5rem; color: #38bdf8; }
+    header nav a { margin: 0 1rem; color: #f1f5f9; text-decoration: none; transition: color 0.3s; }
+    header nav a:hover { color: #38bdf8; }
+
+    section { min-height: 100vh; padding: 6rem 2rem; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+    #hero { background: linear-gradient(to right, #0f172a, #1e293b); }
+    #hero h2 { font-size: 2.5rem; margin-bottom: 1rem; }
+    #hero p { font-size: 1.2rem; color: #94a3b8; }
+
+    #about { background: #1e293b; }
+    #about h2, #projects h2, #contact h2 { font-size: 2rem; margin-bottom: 1rem; color: #38bdf8; }
+    #about p { max-width: 700px; line-height: 1.6; color: #cbd5e1; }
+
+    #projects { background: #0f172a; }
+    .project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 2rem; }
+    .project-card { background: #1e293b; padding: 1.5rem; border-radius: 1rem; box-shadow: 0 4px 15px rgba(0,0,0,0.4); transition: transform 0.3s, box-shadow 0.3s; }
+    .project-card:hover { transform: translateY(-5px); box-shadow: 0 6px 20px rgba(0,0,0,0.6); }
+    .project-card h3 { margin-bottom: 0.5rem; color: #38bdf8; }
+    .project-card p { color: #94a3b8; font-size: 0.95rem; }
+
+    #contact { background: #1e293b; }
+    form { display: flex; flex-direction: column; gap: 1rem; max-width: 500px; width: 100%; margin-top: 1rem; }
+    input, textarea { padding: 0.8rem; border-radius: 0.5rem; border: none; outline: none; background: #0f172a; color: #f1f5f9; font-size: 1rem; }
+    button { padding: 0.8rem; border: none; border-radius: 0.5rem; background: #38bdf8; color: #0f172a; font-weight: bold; cursor: pointer; transition: background 0.3s; }
+    button:hover { background: #0ea5e9; }
+
+    footer { text-align: center; padding: 1rem; background: #0f172a; color: #64748b; font-size: 0.9rem; }
+
+    /* Animations */
+    .fade-in { opacity: 0; transform: translateY(20px); animation: fadeInUp 1s forwards; }
+    @keyframes fadeInUp { to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Revathy Biju</h1>
+    <nav>
+      <a href="#hero">Home</a>
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section id="hero">
+    <h2 class="fade-in">Hi, I'm Revathy 👋</h2>
+    <p class="fade-in">CS Student | Aspiring Developer | Tech Enthusiast</p>
+  </section>
+
+  <section id="about">
+    <h2>About Me</h2>
+    <p>I am a Computer Science student at St. Joseph’s College of Engineering with a passion for building modern web applications, exploring AI, and working on projects that solve real-world problems. I enjoy experimenting with design, coding challenges, and futuristic technologies.</p>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="project-grid">
+      <div class="project-card fade-in">
+        <h3>Portfolio Website</h3>
+        <p>A modern, single-page portfolio built with HTML, CSS, and JavaScript showcasing personal skills and animations.</p>
+      </div>
+      <div class="project-card fade-in">
+        <h3>E-Commerce Mockup</h3>
+        <p>A demo shopping platform with cart management and interactive UI, designed for practice in responsive layouts.</p>
+      </div>
+      <div class="project-card fade-in">
+        <h3>Weather App</h3>
+        <p>A JavaScript-based app that fetches real-time weather data using an API and presents it with a clean design.</p>
+      </div>
+      <div class="project-card fade-in">
+        <h3>Task Manager</h3>
+        <p>A productivity web app to add, edit, and track tasks with simple animations and persistent storage.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact Me</h2>
+    <form>
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <textarea rows="5" placeholder="Your Message"></textarea>
+      <button type="submit">Send</button>
+    </form>
+  </section>
+
+  <footer>
+    <p>© 2025 Revathy Biju. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Simple scroll animation
+    const faders = document.querySelectorAll('.fade-in');
+    const appearOptions = { threshold: 0.2 };
+    const appearOnScroll = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('appear');
+        observer.unobserve(entry.target);
+      });
+    }, appearOptions);
+    faders.forEach(fader => { appearOnScroll.observe(fader); });
+  </script>
+</body>
+</html>
